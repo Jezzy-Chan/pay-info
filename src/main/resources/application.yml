@@ -1,0 +1,141 @@
+spring:
+  application:
+    name: payment-bill-reconciliation
+  main:
+    web-application-type: none
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${MYSQL_URL:jdbc:mysql://localhost:3306/pay_info?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true&rewriteBatchedStatements=true&cachePrepStmts=true&prepStmtCacheSize=250&prepStmtCacheSqlLimit=2048}
+    username: ${MYSQL_USERNAME:pay_info_app}
+    password: ${MYSQL_PASSWORD:ChangeMe_App_2026!}
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX_SIZE:20}
+      minimum-idle: ${DB_POOL_MIN_IDLE:2}
+      connection-timeout: 2000
+      validation-timeout: 1000
+      max-lifetime: 1800000
+  sql:
+    init:
+      mode: always
+      schema-locations:
+        - classpath:db/ddl/mysql/003_create_payment_bill.sql
+alipay:
+  appId: ${ALIPAY_APP_ID:}
+  merchantPrivateKey: ${ALIPAY_MERCHANT_PRIVATE_KEY:${ALIPAY_PRIVATE_KEY:}}
+  alipayPublicKey: ${ALIPAY_PUBLIC_KEY:}
+
+wxpay:
+  appId: ${WXPAY_APP_ID:}
+  mchId: ${WXPAY_MCH_ID:${WECHAT_PAY_MERCHANT_ID:}}
+  mchKey: ${WXPAY_MCH_KEY:${WECHAT_PAY_API_V2_KEY:}}
+  merchantSerialNumber: ${WXPAY_MERCHANT_SERIAL_NUMBER:${WECHAT_PAY_MERCHANT_SERIAL_NUMBER:}}
+  privateKey: ${WXPAY_PRIVATE_KEY:${WECHAT_PAY_PRIVATE_KEY:}}
+  privateKeyPath: ${WXPAY_PRIVATE_KEY_PATH:${WECHAT_PAY_PRIVATE_KEY_PATH:}}
+
+second:
+  alipay:
+    appId: ${SECOND_ALIPAY_APP_ID:}
+    merchantPrivateKey: ${SECOND_ALIPAY_MERCHANT_PRIVATE_KEY:${SECOND_ALIPAY_PRIVATE_KEY:}}
+    alipayPublicKey: ${SECOND_ALIPAY_PUBLIC_KEY:}
+  wxpay:
+    appId: ${SECOND_WXPAY_APP_ID:}
+    mchId: ${SECOND_WXPAY_MCH_ID:${SECOND_WECHAT_PAY_MERCHANT_ID:}}
+    mchKey: ${SECOND_WXPAY_MCH_KEY:${SECOND_WECHAT_PAY_API_V2_KEY:}}
+    merchantSerialNumber: ${SECOND_WXPAY_MERCHANT_SERIAL_NUMBER:${SECOND_WECHAT_PAY_MERCHANT_SERIAL_NUMBER:}}
+    privateKey: ${SECOND_WXPAY_PRIVATE_KEY:${SECOND_WECHAT_PAY_PRIVATE_KEY:}}
+    privateKeyPath: ${SECOND_WXPAY_PRIVATE_KEY_PATH:${SECOND_WECHAT_PAY_PRIVATE_KEY_PATH:}}
+
+third:
+  wxpay:
+    appId: ${THIRD_WXPAY_APP_ID:}
+    mchId: ${THIRD_WXPAY_MCH_ID:${THIRD_WECHAT_PAY_MERCHANT_ID:}}
+    mchKey: ${THIRD_WXPAY_MCH_KEY:${THIRD_WECHAT_PAY_API_V2_KEY:}}
+    merchantSerialNumber: ${THIRD_WXPAY_MERCHANT_SERIAL_NUMBER:${THIRD_WECHAT_PAY_MERCHANT_SERIAL_NUMBER:}}
+    privateKey: ${THIRD_WXPAY_PRIVATE_KEY:${THIRD_WECHAT_PAY_PRIVATE_KEY:}}
+    privateKeyPath: ${THIRD_WXPAY_PRIVATE_KEY_PATH:${THIRD_WECHAT_PAY_PRIVATE_KEY_PATH:}}
+
+adapay:
+  api-key: ${ADAPAY_API_KEY:}
+  app-id: ${ADAPAY_APP_ID:}
+  rsa-private-key: ${ADAPAY_RSA_PRIVATE_KEY:}
+  rsa-public-key: ${ADAPAY_RSA_PUBLIC_KEY:}
+
+sync:
+  datasource:
+    postgresql:
+      enabled: ${POSTGRES_DUAL_WRITE_ENABLED:false}
+      driver-class-name: org.postgresql.Driver
+      url: ${POSTGRES_URL:jdbc:postgresql://localhost:5432/pay_info}
+      username: ${POSTGRES_USERNAME:postgres}
+      password: ${POSTGRES_PASSWORD:postgres_password}
+      hikari:
+        maximum-pool-size: ${POSTGRES_DB_POOL_MAX_SIZE:12}
+        minimum-idle: ${POSTGRES_DB_POOL_MIN_IDLE:1}
+        connection-timeout: 2000
+        validation-timeout: 1000
+        max-lifetime: 1800000
+  payment-gateway:
+    http:
+      connect-timeout: ${PAYMENT_GATEWAY_CONNECT_TIMEOUT:2s}
+      read-timeout: ${PAYMENT_GATEWAY_READ_TIMEOUT:5s}
+      max-attempts: ${PAYMENT_GATEWAY_MAX_ATTEMPTS:3}
+      retry-backoff: ${PAYMENT_GATEWAY_RETRY_BACKOFF:300ms}
+    alipay-sdk:
+      server-url: ${ALIPAY_SERVER_URL:https://openapi.alipay.com/gateway.do}
+      app-id: ${ALIPAY_APP_ID:}
+      private-key: ${ALIPAY_PRIVATE_KEY:${ALIPAY_MERCHANT_PRIVATE_KEY:}}
+      alipay-public-key: ${ALIPAY_PUBLIC_KEY:}
+      sign-type: ${ALIPAY_SIGN_TYPE:RSA2}
+      charset: ${ALIPAY_CHARSET:UTF-8}
+      format: ${ALIPAY_FORMAT:json}
+      bill-type: ${ALIPAY_BILL_TYPE:trade}
+      secure: ${ALIPAY_BILL_SECURE:}
+    wechat-pay-sdk:
+      merchant-id: ${WECHAT_PAY_MERCHANT_ID:${WXPAY_MCH_ID:}}
+      merchant-serial-number: ${WECHAT_PAY_MERCHANT_SERIAL_NUMBER:${WXPAY_MERCHANT_SERIAL_NUMBER:}}
+      private-key: ${WECHAT_PAY_PRIVATE_KEY:${WXPAY_PRIVATE_KEY:}}
+      private-key-path: ${WECHAT_PAY_PRIVATE_KEY_PATH:${WXPAY_PRIVATE_KEY_PATH:}}
+      api-v3-key: ${WECHAT_PAY_API_V3_KEY:}
+      api-v2-key: ${WECHAT_PAY_API_V2_KEY:${WXPAY_MCH_KEY:}}
+      sub-mch-id: ${WECHAT_PAY_SUB_MCH_ID:}
+      bill-type: ${WECHAT_PAY_BILL_TYPE:ALL}
+      v2-download-bill-url: ${WECHAT_PAY_V2_DOWNLOAD_BILL_URL:https://api.mch.weixin.qq.com/pay/downloadbill}
+      v2-sign-type: ${WECHAT_PAY_V2_SIGN_TYPE:MD5}
+    adapay-sdk:
+      api-key: ${ADAPAY_API_KEY:}
+      app-id: ${ADAPAY_APP_ID:}
+      rsa-private-key: ${ADAPAY_RSA_PRIVATE_KEY:}
+      rsa-public-key: ${ADAPAY_RSA_PUBLIC_KEY:}
+      config-key: ${ADAPAY_CONFIG_KEY:default}
+      debug: ${ADAPAY_DEBUG:false}
+      bill-type: ${ADAPAY_BILL_TYPE:payment}
+  bill:
+    cluster:
+      instance-id: ${PAYMENT_BILL_INSTANCE_ID:}
+      lease-table-name: ${PAYMENT_BILL_CLUSTER_LEASE_TABLE:payment_cluster_lease}
+      t1-pull-lease-ttl: ${PAYMENT_BILL_T1_PULL_LEASE_TTL:2h}
+    t1-pull:
+      enabled: ${PAYMENT_BILL_T1_PULL_ENABLED:false}
+      cron: ${PAYMENT_BILL_T1_PULL_CRON:0 0 12 * * *}
+      zone: ${PAYMENT_BILL_T1_PULL_ZONE:Asia/Shanghai}
+      tenant-ids: ${PAYMENT_BILL_T1_PULL_TENANTS:}
+      targets: ${PAYMENT_BILL_T1_PULL_TARGETS:}
+      channels: ${PAYMENT_BILL_T1_PULL_CHANNELS:WECHAT_PAY,ALIPAY,HUIFU}
+    rocketmq:
+      enabled: ${ROCKETMQ_PAYMENT_BILL_ENABLED:false}
+      endpoints: ${ROCKETMQ_ENDPOINTS:localhost:8081}
+      topic: ${ROCKETMQ_PAYMENT_BILL_TOPIC:payment-bill-process}
+      consumer-group: ${ROCKETMQ_PAYMENT_BILL_CONSUMER_GROUP:pay-info-payment-bill-pop}
+      tag: ${ROCKETMQ_PAYMENT_BILL_TAG:*}
+      invisible-duration: ${ROCKETMQ_PAYMENT_BILL_INVISIBLE_DURATION:30s}
+      await-duration: ${ROCKETMQ_PAYMENT_BILL_AWAIT_DURATION:5s}
+      receive-batch-size: ${ROCKETMQ_PAYMENT_BILL_RECEIVE_BATCH_SIZE:1}
+      worker-threads: ${ROCKETMQ_PAYMENT_BILL_WORKER_THREADS:4}
+      max-retry-delay: ${ROCKETMQ_PAYMENT_BILL_MAX_RETRY_DELAY:5m}
+      request-timeout: ${ROCKETMQ_PAYMENT_BILL_REQUEST_TIMEOUT:3s}
+    ingestion:
+      batch-size: ${PAYMENT_BILL_INGEST_BATCH_SIZE:1000}
+      max-line-chars: ${PAYMENT_BILL_MAX_LINE_CHARS:16384}
+    persistence:
+      table-name: ${PAYMENT_BILL_TABLE_NAME:payment_bill}
+      postgresql-table-name: ${POSTGRES_PAYMENT_BILL_TABLE_NAME:pay_recon.payment_bill}

@@ -1,0 +1,18 @@
+services:
+  rmqproxy:
+    image: apache/rocketmq:5.3.1
+    container_name: rmqproxy
+    ports:
+      - "8081:8081"
+    environment:
+      NAMESRV_ADDR: "rmqnamesrv-1:9876;rmqnamesrv-2:9876"
+      JAVA_OPT_EXT: "-Xms512m -Xmx512m -Xmn256m"
+    command: sh mqproxy
+    depends_on:
+      - rmqnamesrv-1
+      - rmqnamesrv-2
+      - rmqbroker-a
+      - rmqbroker-b
+    restart: always
+    networks:
+      - data-network
